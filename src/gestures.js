@@ -3,6 +3,7 @@ import {keepsakeActions} from './keepsake-actions.js'
 import {treasureActions} from './treasure-actions.js'
 import {refinedActions} from './refinements.js'
 import {T,pi,tau,surface} from './base.js'
+import {sound} from './sound.js'
 
 // The room batches static surfaces by material. Preserve just the individual
 // moving joints on the source model, then animate only its placed clone.
@@ -122,6 +123,12 @@ function turnPot(body){
 }
 const findAction=m=>m?.kind==='item'&&m.slot!=null&&Object.hasOwn(actions,m.key)?actions[m.key]:null
 export const gestureLabel=m=>findAction(m)?.[0]||''
+// Offsets follow the animated shutter, tonearm and other moving joints.
+const cues={
+ camera:['camera',.64],flower:['pot',.08],cactus:['pot',.08],mug:['cup'],
+ player:['tick',1.1],radio:['dial'],musicbox:['carousel'],cassette:['button'],
+ tv:['button'],lantern:['tick'],mail:['fold'],book:['page'],bag:['fold',.44]
+}
 let current
 export function startAction(body,m,now){
  cancelGesture()
@@ -137,6 +144,8 @@ export function startAction(body,m,now){
  }
  current={update,now,duration,done:reduced()}
  update(current.done?still:0)
+ const cue=cues[m.key]
+ if(cue)current.stopSound=sound(cue[0],current.done?0:cue[1])
  return true
 }
 export function advanceAction(now){
@@ -147,6 +156,7 @@ export function advanceAction(now){
  return !current.done
 }
 export function cancelGesture(){
+ current?.stopSound?.()
  current?.update(0)
  current=null
 }

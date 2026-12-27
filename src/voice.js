@@ -1,3 +1,5 @@
+import {recording} from './sound.js'
+
 const maxBytes=1500000,seconds=45
 const formats=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus','audio/webm','audio/ogg']
 
@@ -94,6 +96,7 @@ export function voiceNote(node,initialVoice,onBusy=()=>{}){
   }
   free(s)
   if(!disposed)update(message)
+  recording(false)
   onBusy(false)
  }
  function stop(s){
@@ -110,6 +113,7 @@ export function voiceNote(node,initialVoice,onBusy=()=>{}){
   const s=session={chunks:[],size:0}
   audio.pause();audio.hidden=listen.hidden=remove.hidden=true
   record.textContent='取消录音';status.textContent='请允许这间小屋使用麦克风。'
+  recording(true)
   onBusy(true)
   try{
    const stream=await devices.getUserMedia({audio:true})

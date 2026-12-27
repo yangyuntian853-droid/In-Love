@@ -1,4 +1,5 @@
 import {privateFrame} from './reels.js'
+import {sound} from './sound.js'
 import {resultList,searchIndex,watchQuery} from './search.js'
 // Twelve marks correspond to calendar months, with December at twelve.
 const padded=n=>String(n).padStart(2,'0')
@@ -71,6 +72,7 @@ export function timepiece({rows,show,esc,btn,art,kind,notice,memory,syncHands}){
  if(!q&&!matchMedia('(prefers-reduced-motion: reduce)').matches)deck.animate([{opacity:.45,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:230})
  }
  function paint(m,delta,query=''){
+ if(month!==m)sound('tick')
  month=m
  select.value=year;el('#dialYear').textContent=year
  lastYear.disabled=yearIndex()===0;nextYear.disabled=yearIndex()===years.length-1

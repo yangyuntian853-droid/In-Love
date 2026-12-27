@@ -1,4 +1,5 @@
 import {icons} from './cine-icons.js'
+import {sound} from './sound.js'
 import ink from './ink.webp'
 import {fiber} from './materials.js'
 
@@ -92,6 +93,7 @@ export function letterReader({show,btn,esc,canReply,origin,records,notice,reflec
  }
  async function unfold(reverse){
   if(running||opened!==reverse)return
+  sound(reverse?'fold':'unseal')
   const key=sequence
   if(reduced.matches){present(!reverse);return}
   running=true

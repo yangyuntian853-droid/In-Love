@@ -1,7 +1,9 @@
 /* The note floats below the objects. Only its own controls and the
    projected beacons take pointer events away from the first-person view. */
-body[data-tour] :is(#brand,#bar,nav,#desktop,#tags,#tip,#hint,#help,#sit,#doorBell),
+body[data-tour] :is(#brand,#bar,#moreTools,#roomTools,#desktop,#tags,#tip,#hint,#help,#sit,#doorBell),
 body[data-tour]:not([data-tour=front]) #pad{display:none!important}
+body[data-tour] nav{z-index:2;right:max(21px,env(safe-area-inset-right))}
+body[data-tour] nav [data-sound-toggle]{width:44px;height:44px}
 body[data-tour=front] #pad{z-index:2}
 #roomTour{
  --rust:#973822;--cream:#fff9eb;position:fixed;inset:0;z-index:1;pointer-events:none;
@@ -17,8 +19,9 @@ body[data-tour=front] #pad{z-index:2}
 #roomTour button{pointer-events:auto;touch-action:manipulation}
 #roomTour button:focus-visible{outline:3px solid #ffcf83;outline-offset:3px}
 #roomTour button:active{filter:brightness(.87)}
-#roomTour .tourSkip,.tourBadge{position:absolute;top:max(18px,env(safe-area-inset-top))}
-#roomTour .tourSkip{right:max(21px,env(safe-area-inset-right));padding-right:13px}
+#roomTour .tourSkip,.tourBadge{position:absolute}
+#roomTour .tourSkip,.tourBadge,body[data-tour] nav{top:max(18px,env(safe-area-inset-top))}
+#roomTour .tourSkip{right:calc(max(21px,env(safe-area-inset-right)) + 52px);padding-right:13px}
 #roomTour .tourSkip:hover{background:#47281b}
 #roomTour .tourSkip svg{width:17px}
 .tourBadge{
@@ -104,7 +107,8 @@ body[data-tour=front] #pad{z-index:2}
  .tourBadge{left:12px;gap:8px}
  .tourBadge span{font-size:15px}
  .tourBadge b{padding-left:8px}
- #roomTour .tourSkip{right:12px;gap:5px}
+ body[data-tour] nav{top:max(12px,env(safe-area-inset-top));right:12px}
+ #roomTour .tourSkip{right:64px;gap:5px}
  .tourNote{bottom:max(13px,env(safe-area-inset-bottom));padding:14px 16px 11px;border-radius:17px}
  .tourLine{gap:12px}
  .tourLine .tourArt{width:66px;height:72px}
@@ -118,6 +122,8 @@ body[data-tour=front] #pad{z-index:2}
  .tourTargets button span{font-size:13px;padding:5px 7px 5px 11px}
 }
 @media(max-width:392px){
+ .tourBadge span{display:none}
+ .tourBadge b{padding-left:0;border:0}
  .guideHome>header{gap:4px;padding-inline:10px}
  .guideHome>header h1{font-size:18px;letter-spacing:0}
  .guideHome header .openMap{padding-inline:6px;font-size:12px}
@@ -129,7 +135,8 @@ body[data-tour=front] #pad{z-index:2}
 @media(max-height:510px){
  .tourBadge,#roomTour .tourSkip{top:6px;padding-inline:10px;height:39px}
  .tourBadge{left:8px}
- #roomTour .tourSkip{right:8px}
+ body[data-tour] nav{right:8px;top:6px}
+ #roomTour .tourSkip{right:60px}
  .tourHand{top:36%}
  body[data-tour=front] #pad{bottom:calc(50% - 22px);width:80px;height:80px;left:16px}
  .tourNote{bottom:max(7px,env(safe-area-inset-bottom));width:min(640px,96vw);padding:10px 13px}

@@ -1,16 +1,23 @@
 /* Keep the view open. Group the tools behind a single control. */
-#brand button,#moreTools,#bar button:last-child{
+#brand button,#moreTools,nav [data-sound-toggle],#bar button:last-child{
  background:#27180dc4;color:#fff8e9;border:1px solid #ffedce50;
  box-shadow:0 3px 19px #1c0f0821;backdrop-filter:blur(14px)
 }
 #bar{left:auto;right:max(22px,env(safe-area-inset-right));transform:none;background:none;padding:0;box-shadow:none;border:none}
 #bar button:last-child{background:#7d341fef;border-color:#f3d6b780;height:43px;gap:6px}
-#bar button:last-child:hover,#moreTools:hover{background:#502e20}
+#bar button:last-child:hover,#moreTools:hover,nav [data-sound-toggle]:hover{background:#502e20}
 #brand button[aria-label="房间导览"]{display:flex;width:auto;gap:10px;padding:0 16px 0 11px;font-size:14px;height:44px;background:#fff8ecf5;color:#482617;border-color:#fff6e2}
 #brand button[aria-label="房间导览"]:hover{background:#fffdf6}
 #brand button[aria-label="房间导览"] span{display:block;padding-left:11px;border-left:1px solid #75452b42;line-height:1.25}
 #brand,#bar,nav{z-index:1}
-#moreTools{position:relative;width:40px;height:40px;}
+#moreTools,nav [data-sound-toggle]{position:relative;width:40px;height:40px;}
+@media(max-width:520px){
+ #brand #echoLamp{width:44px;height:44px;padding:0;justify-content:center}
+ #brand #echoLamp span{display:none}
+}
+@media(max-width:350px){
+ #brand:has(#echoLamp:not([hidden])) button[aria-label="房间导览"] span{display:none}
+}
 #roomTools{position:absolute;top:50px;right:0;display:grid;grid-template-columns:repeat(4,42px);padding:8px;gap:6px;
  border:1px solid #ffe9ce47;border-radius:23px;background:#28180fe6;box-shadow:0 6px 24px #1808034d;backdrop-filter:blur(13px)}
 #roomTools button{width:42px;height:42px;background:#fbebd907;box-shadow:none;border-color:#f7d19a42;backdrop-filter:none}
@@ -62,6 +69,7 @@ body[data-trail=near] #traces{background:linear-gradient(#160b05aa,transparent 2
 .tracePin:before,.tracePin:after{content:'';position:absolute;left:calc(50% + var(--nudge));top:100%;background:#ffde9b;width:1px;height:var(--drop);pointer-events:none}
 .tracePin:after{top:calc(100% + var(--drop));border-radius:50%;margin:-4px 0 0 -4px;width:9px;height:9px;background:#fff9df;box-shadow:0 0 0 4px #fec47352,0 0 16px 8px #ffb84794}
 @media(max-width:780px),(pointer:coarse){
+ nav [data-sound-toggle]{width:44px;height:44px}
  #hint{bottom:145px;font-size:12px}
  #sit{bottom:139px}
  #bar{right:14px;bottom:max(24px,env(safe-area-inset-bottom))}

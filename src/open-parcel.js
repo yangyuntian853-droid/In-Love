@@ -1,4 +1,5 @@
 import {icons} from './cine-icons.js'
+import {sound} from './sound.js'
 import {giftIcon,wrapping} from './gift-wrap.js'
 import {tripoSample} from './tripo-client.js'
 import {call,today,uid} from './store.js'
@@ -95,6 +96,7 @@ export function openParcel({panel,show,door,prepareModel,keep,fit,back,practice}
       get('[data-parcel=box]').onclick=()=>accept(false)
      }
     })
+    if(!immediate)sound('gift')
     root.classList.add('lifting')
    }catch(error){
     if(ticket!==version)return

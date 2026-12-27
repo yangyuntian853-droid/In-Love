@@ -17,6 +17,13 @@ body>#saveState{position:fixed;top:max(15px,env(safe-area-inset-top));left:50%;t
 .safeTitle,.recoverRow{display:flex;align-items:center;gap:9px}
 .safeTitle{justify-content:space-between;flex-wrap:wrap}
 .keepSettings>.readingSizes{margin:0 0 17px}
+.soundSettings .safeTitle{margin-bottom:6px}
+.soundSettings button{gap:7px;min-height:44px;border-radius:24px}
+.soundSettings button[aria-pressed=true]{background:#913d26;color:#fffaf1;border-color:#913d26}
+.soundSettings button:hover{filter:brightness(.94)}
+.soundSettings label{display:grid;grid-template-columns:auto minmax(0,1fr) 3.5em;align-items:center;gap:12px;margin:0;font-size:14px}
+.soundSettings input{accent-color:#913d26;background:none;border:0;margin:0;padding:0;height:44px;cursor:pointer;touch-action:pan-y}
+.soundSettings label span{text-align:right;font-variant-numeric:tabular-nums}
 .safeBlock{padding:16px 0;border-top:1px solid #dfd1bd}
 .safeBlock:last-child{padding-bottom:0}
 .safeBlock strong,.importPreview strong{font:600 18px/1.5 var(--read-song)}

@@ -3,6 +3,7 @@ import {readModels,importModels,ModelBackupError} from './model-backup.js'
 import {tripoStatus} from './tripo-client.js'
 import {expired,lifetime} from './recovery.js'
 import {readingControls} from './reading.js'
+import {soundSettings} from './sound-controls.js'
 import {connected} from './service.js'
 import {icons} from './cine-icons.js'
 
@@ -61,7 +62,7 @@ export function safeguards({panel,btn,show,esc,act,toast,kind,open,replace,lock}
  function settings(){
   const before=snapshot()
   show('设置与备份','<div class="keepSettings">'+
-   readingControls()+
+   readingControls()+soundSettings()+
    '<div class="safeBlock"><div class="safeTitle"><strong>立体信物</strong><small class="modelStatus"></small></div>'+
    '<p class="modelSetup" hidden>双击「设置立体信物.command」完成设置，再用「打开爱里.command」进入小屋。</p>'+
    act(btn('dream','找回记忆里的它'))+'</div>'+

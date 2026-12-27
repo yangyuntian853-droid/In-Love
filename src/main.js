@@ -19,6 +19,9 @@ import {deskView} from './desk-view.js'
 import {arrange,deskChair,setMonth} from './home.js'
 import {batch,makeRenderer} from './render.js'
 import {entrance} from './entrance.js'
+import {initSound} from './sound.js'
+import {initSoundControls} from './sound-controls.js'
+import {clips} from './audio/clips.js'
 const $=s=>document.querySelector(s),canvas=$('canvas'),hint=$('#hint'),help=$('#help'),pad=$('#pad')
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 const cam=new T.PerspectiveCamera(63,1,3,3000)
@@ -42,6 +45,7 @@ const baseAngle=()=>seated?seatedView()[5]:defaultFov()
 let reading='',focus=0,fromDesk=false
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const welcome=$('#wait').cloneNode(true)
+initSoundControls(initSound(clips))
 let entry=entrance($('#wait'),reduce,wake)
 const readSpine=readingOrder()
 let tour

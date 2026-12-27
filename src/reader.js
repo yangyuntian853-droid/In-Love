@@ -1,4 +1,5 @@
 import {unfold,turnSheet} from './turn.js'
+import {sound} from './sound.js'
 import {photoTag} from './photo-preview.js'
 import samples from './web/photos.webp'
 import {icons} from './cine-icons.js'
@@ -112,8 +113,13 @@ export function reader({show,btn,esc,origin,records,insert,notice,showSamples}){
  const spread=panel.querySelector('.spread')
  if(feature)spread.classList.add('featurePrints')
  if(preview)spread.style.setProperty('--proofs','url('+samples+')')
- if(!previous)unfold(spread,kind,title,startRect)
- else if(change||jump!==null&&oldIndex!==index)turnSheet(previous,spread,index>oldIndex)
+ if(!previous){
+  unfold(spread,kind,title,startRect)
+  sound('cover')
+ }else if(change||jump!==null&&oldIndex!==index){
+  turnSheet(previous,spread,index>oldIndex)
+  sound('page')
+ }
  for(const [i,page] of [...spread.querySelectorAll(':scope > .leaf:not(.under)')].entries()){
  const corner=document.createElement('button')
  const next=count===1||i===1

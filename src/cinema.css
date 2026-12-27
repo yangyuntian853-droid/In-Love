@@ -13,6 +13,13 @@ body[data-movie=past] #cinema{pointer-events:none}
 }
 #cinema button:not(dialog *):not(:disabled):hover{background-color:#765432}
 #cinema :is(.filmTop,.pastTop){position:absolute;top:max(18px,env(safe-area-inset-top));left:21px;right:21px;display:flex;align-items:start;justify-content:space-between;z-index:3;pointer-events:none}
+#cinema :is(.filmTop,.pastTop) button[data-sound-toggle]{margin:0 8px 0 auto;padding:0}
+@media(max-width:780px),(pointer:coarse){
+ #cinema button[data-sound-toggle]{min-width:44px}
+}
+@media(max-width:380px){
+ #cinema .pastTop [data-cine=today] span{display:none}
+}
 .filmTop label{padding:0 9px 0 14px;pointer-events:auto}
 .filmTop select{background:transparent;outline-offset:3px;border:0;font:inherit;color:inherit;max-width:100px;cursor:pointer}
 .filmTop option{color:#352316;background:#fff5e5}

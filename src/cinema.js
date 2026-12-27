@@ -1,6 +1,8 @@
 import {state,uid} from './store.js'
 import {photoTag} from './photo-preview.js'
 import {readingButton} from './reading.js'
+import {soundToggle} from './sound-controls.js'
+import {sound} from './sound.js'
 import {localFrames,firstIndex,pastRows,side} from './film-pairs.js'
 import {screen,still} from './screen.js'
 import {slots,wall} from './objects.js'
@@ -22,7 +24,7 @@ export function cinema({wake,pause,render,refresh,visit,add,restorePose,send}){
  const root=$('#cinema'),show=screen(wake)
  const notes=draftShelf(state.user,'notes'),shelf=draftShelf(state.user,'reels',validReel)
  let mode='',frames=[],index=0,person='',playing=false,since=0,spin=0,start=0,last=0
- let timer,tick,drag,showing=null,cut=null,letter=null
+ let timer,tick,drag,showing=null,cut=null,letter=null,stopProjector
  const current=()=>frames[index]
  const count=()=>frames.length-(cut?1:0)
  const inRoom=()=>mode==='past'
@@ -31,6 +33,7 @@ export function cinema({wake,pause,render,refresh,visit,add,restorePose,send}){
 
  const movieBar=()=>$('#cue')
  function setMode(next){
+  stopProjector?.()
   pause();stop();clearTimeout(tick);drag=null
   mode=next;root.hidden=!mode;root.replaceChildren()
   document.body.dataset.movie=mode
@@ -108,8 +111,9 @@ export function cinema({wake,pause,render,refresh,visit,add,restorePose,send}){
  function open(){
   const returning=inRoom()
   setMode('film');if(returning)refresh()
+  stopProjector=sound('projector')
   start=last=performance.now();spin=0
-  root.innerHTML='<div class="filmTop"><label>'+icons.Film+'<select id="filmWho" aria-label="选择人物胶卷"></select></label>'+close+'</div>'+
+  root.innerHTML='<div class="filmTop"><label>'+icons.Film+'<select id="filmWho" aria-label="选择人物胶卷"></select></label>'+soundToggle()+close+'</div>'+
    '<button id="projection" aria-label="展开这段回忆"></button><div class="deck"><div id="cue"></div>'+
    '<div id="gate"><div id="reel" role="group" aria-label="拖动胶片选择回忆"></div></div>'+
    '<div class="transport">'+control('previous','SkipBack','','上一帧')+
@@ -267,7 +271,7 @@ export function cinema({wake,pause,render,refresh,visit,add,restorePose,send}){
   }
   refresh(rows,true)
   const count=rows.filter(r=>r.slot!=null&&r.kind==='item').length
-  root.innerHTML='<div class="pastTop"><div><b>'+date(m)+'</b><small>'+count+' 件摆件在房间里</small></div>'+control('today','House','回到今天')+'</div>'+
+  root.innerHTML='<div class="pastTop"><div><b>'+date(m)+'</b><small>'+count+' 件摆件在房间里</small></div>'+soundToggle()+control('today','House','回到今天')+'</div>'+
     '<div class="pastFoot">'+control('previous','ChevronLeft','','上一段回忆')+control('read','BookOpen',escape(m.title),'阅读当前回忆')+control('next','ChevronRight','','下一段回忆')+control('resume','Projector','继续放映')+'</div>'
   $('[data-cine="previous"]').disabled=index<=(cut?1:0)
   $('[data-cine="next"]').disabled=index===frames.length-1
@@ -393,7 +397,7 @@ export function cinema({wake,pause,render,refresh,visit,add,restorePose,send}){
    return true
   }
   if(inRoom())return false
-  if(e.target.tagName==='SELECT')return true
+  if(e.target.tagName==='SELECT'||(e.code==='Space'&&e.target.matches('[data-sound-toggle]')))return true
   if(letter)return true
   if(e.key==='End'||e.key==='Home'){e.preventDefault();seek(e.key==='Home'?0:frames.length)}
   if(e.code==='Space'){e.preventDefault();if(!e.repeat)play()}
