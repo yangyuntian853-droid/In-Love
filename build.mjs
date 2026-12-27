@@ -1,7 +1,7 @@
 import {execFileSync} from 'node:child_process'
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {projectName,slogan,iconLink,iconSvg,logoSvg} from './src/brand.js'
-const js=execFileSync(process.env.ESBUILD||'esbuild',['src/entry.js','--loader:.jpg=dataurl','--loader:.webp=dataurl','--bundle','--minify','--target=es2020','--legal-comments=none'],{encoding:'utf8',maxBuffer:8e6})
+const js=execFileSync(process.env.ESBUILD||'esbuild',['src/entry.js','--loader:.jpg=dataurl','--loader:.webp=dataurl','--loader:.mp3=binary','--bundle','--minify','--target=es2020','--legal-comments=none'],{encoding:'utf8',maxBuffer:8e6})
 const read=x=>readFileSync(x,'utf8')
 mkdirSync('brand',{recursive:true})
 writeFileSync('brand/'+projectName+'.svg',logoSvg)
