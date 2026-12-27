@@ -1,0 +1,54 @@
+dialog.memorySearch{
+ width:min(660px,95vw);height:min(735px,90dvh);max-height:95dvh;
+ background:linear-gradient(155deg,#fffaf0,#faf1df);color:#4a3022
+}
+.memorySearch header{padding:14px 22px}
+.memorySearch section{display:flex;flex:1;min-height:0;flex-direction:column;padding:17px 22px 14px;overflow:auto;touch-action:pan-y pinch-zoom}
+.memorySearch section>*{flex:none}
+.memorySearch .warn{margin:0 0 12px}
+.searchFields{display:grid;grid-template-columns:minmax(0,1fr) 128px 124px;gap:8px}
+.searchFields input,.searchFields select{
+ margin:0;min-height:44px;border-color:#d8c2a6;background-color:#fffdf8;
+ padding:8px 10px;color:#4c3629;font-size:15px
+}
+.searchFields select{cursor:pointer;text-overflow:ellipsis}
+.wordField{position:relative}
+.wordField svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:#97684b}
+.wordField input{padding-left:39px}
+.matchLine,.searchActions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.matchLine{min-height:44px;border-bottom:1px solid #cdb18989;color:#714e36;font-size:14px}
+.matchLine button{background:none;color:#933b25;padding:4px;border:0;font-size:14px;min-height:44px}
+.matchLine button:hover{background:none;text-decoration:underline}
+.memorySearch #records{flex:1;min-height:104px;margin:0;padding-right:5px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;scrollbar-width:thin;scrollbar-color:#bd9f7c transparent}
+.memorySearch h3{display:flex;align-items:center;gap:14px;margin:15px 0 5px;font:23px/1.4 Georgia,serif;letter-spacing:.04em;color:#943e27}
+.memorySearch h3:after{content:"";height:1px;flex:1;background:#c9a67e6b}
+.memorySearch .card{padding:11px 6px;gap:13px;border-color:#dbbc8b66}
+.memorySearch .card:hover{background:#ebd6b561}
+.memorySearch .card>span:nth-child(2){min-width:0}
+.memorySearch .card strong{font-size:16px}
+.memorySearch .card small{font-size:13px;line-height:1.6;margin-top:4px;color:#765a45}
+.memorySearch .card:focus-visible,.archive .memoryCard:focus-visible{outline:2px solid #913c25;outline-offset:-3px}
+.memorySearch .noDate{margin:clamp(16px,9dvh,86px) 10px 15px}
+#records .moreMemories{display:flex;margin:14px auto;min-height:44px}
+.searchActions{border-top:1px solid #cdb18989;padding-top:12px}
+.searchActions button{min-height:44px;padding:8px 15px}
+.searchActions :disabled{opacity:.56;cursor:default}
+.timeQuery button{flex:none}
+@media(max-width:650px){
+ .memorySearch header{padding:10px 14px}
+ .memorySearch section{padding:12px 13px}
+ .searchFields{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .wordField{grid-column:1/-1}
+ .searchFields input,.searchFields select{font-size:16px}
+ .memorySearch .card{gap:10px;padding-inline:3px}
+ .searchActions button{flex:1;padding-inline:7px}
+ .matchLine{font-size:13px;gap:5px}
+ .matchLine button{font-size:13px;white-space:nowrap}
+}
+@media(max-height:510px){
+ dialog.memorySearch{height:96dvh}
+ .memorySearch header{padding-block:4px}
+ .memorySearch section{padding-block:8px}
+ .memorySearch #records{overflow:visible;min-height:auto;flex:none}
+ .memorySearch .noDate{margin:14px 8px}
+}

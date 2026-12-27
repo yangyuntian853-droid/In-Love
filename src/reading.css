@@ -1,0 +1,91 @@
+/* Keep the standard paper sizes. Larger text and ruled paper share one
+   line height so that the type stays on the baseline when pages turn. */
+:root{
+ --read-song:"Songti SC",STSong,"Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;
+ --read-kai:"Kaiti SC",STKaiti,KaiTi,var(--read-song)
+}
+:root[data-reading=large]{--read-size:20px;--read-line:38px;--read-title:25px}
+:root[data-reading=largest]{--read-size:22px;--read-line:42px;--read-title:27px}
+dialog article{font-family:var(--read-song);font-size:var(--read-size,17px);line-height:var(--read-line,34px)}
+dialog.correspondence{--paperFont:var(--read-kai)}
+.ink article{--paper-size:18px;--paper-line:33px;--rule:#9f754232;font-family:var(--read-kai)}
+.letterSheet article{--paper-size:19px;--paper-line:36px;--rule:#a3734140}
+dialog .stationery article{--paper-size:17px;--paper-line:34px;--rule:#d4ba9844;font-family:var(--read-song)}
+dialog :is(.ink,.letterSheet,.stationery) article{
+ --spacing:var(--read-line,var(--paper-line));
+ font-size:var(--read-size,var(--paper-size));line-height:var(--spacing);
+ background:linear-gradient(transparent calc(100% - 1px),var(--rule) 0) 0 0/100% var(--spacing)
+}
+:root:is([data-reading=large],[data-reading=largest]) dialog :is(.ink,.letterSheet,.stationery) h2{font-size:var(--read-title)}
+:root:is([data-reading=large],[data-reading=largest]) .traceCaption p{font-size:var(--read-size);line-height:1.7}
+@media(max-width:670px){.ink article{--paper-size:17px}}
+@media(max-width:550px){.letterSheet article{--paper-size:17px;--paper-line:32px}}
+
+.readingSizes{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0;color:#593a27}
+.readingSizes strong{font:600 16px/1.6 var(--read-song)}
+.readingSizes>div{display:flex;align-items:stretch;padding:3px;gap:2px;border-radius:14px;background:#eee4d4}
+.readingSizes button{padding:5px 14px;border:0;border-radius:11px;min-width:49px;font-weight:500;background:none}
+.readingSizes button:hover{background:#fdf6ec}
+.readingSizes [aria-pressed=true]{background:#913d26;color:#fffaf1;box-shadow:0 2px 4px #55220721}
+dialog header .readingStep{flex:none;width:auto;min-width:46px;height:34px;border-radius:22px;padding:0 11px;font:600 14px/1 var(--read-song)}
+.correspondence:not(.unsealed) .readingStep{display:none}
+:root[data-reading=large] .readingStep{font-size:16px}
+:root[data-reading=largest] .readingStep{font-size:18px}
+@media(max-width:420px){
+ dialog header .readingStep{padding-inline:4px}
+ .correspondence.unsealed header h1{position:absolute;clip-path:inset(50%)}
+ .correspondence.unsealed .letterMenu{margin-left:auto}
+}
+@media(max-width:360px){
+ .readingSizes{gap:6px}
+ .readingSizes button{padding-inline:7px}
+}
+
+/* Preserve single-finger turns and scrolling while allowing pinch zoom.
+   The 3D scene, joystick, dial and drag handles retain their own gestures. */
+dialog section,.ink,.letterSheet,.chapters,.traceCaption p{touch-action:pan-y pinch-zoom}
+dialog :is(button,summary,[tabindex]):focus-visible{
+ outline:3px solid #8f3b1e;outline-offset:2px;box-shadow:0 0 0 3px #fff8df
+}
+dialog :is(.ink,.letterSheet,.pocket,.dogear):focus-visible{outline-offset:-3px}
+#tags button:focus-visible,#desktop button:focus-visible,#sit:focus-visible,.traceCaption p:focus-visible{
+ outline:3px solid #ffebac;outline-offset:2px;box-shadow:0 0 0 6px #42230fde
+}
+@media(pointer:coarse),(max-width:780px){
+ /* main.js positions markers around a 26px center. Extend the invisible
+    rim rather than covering the keepsake with a larger dot. */
+ #tags button{width:44px;height:44px;margin:-9px;border:9px solid transparent;padding:0;background-clip:padding-box;box-shadow:none}
+ #tags button:before{box-shadow:0 0 0 5px #fff5,0 0 0 6px white,0 1px 10px #2c1007b8}
+ #tags button:hover{background-clip:padding-box}
+ #brand button[aria-label="房间导览"],#moreTools,#bar button:last-child,#desktop button{height:44px;min-width:44px}
+ #roomTools{grid-template-columns:repeat(4,44px)}
+ #roomTools button{width:44px;height:44px}
+ #roomTools #identity{width:auto}
+ #cinema :is(.filmTop,.pastTop,#cue,.transport,.pastFoot) button{min-height:44px}
+ dialog:not(.studio) header :is(.back,.close),dialog.filmLetter header button:last-child{
+  flex:none;min-height:44px;width:44px;height:44px
+ }
+ dialog header .readingStep,.readingSizes button,#panel .actions button,.filmLetter .actions button,
+ .book header .booktools button,.book footer button,.inkTools button,.unwritten button,
+ .letterMenu button,.sheetActions button,.letterNav button{
+  min-height:44px;min-width:44px
+ }
+ .leaf .dogear{width:44px;height:44px}
+ .book footer{margin-top:13px}
+ .book header .booktools button,.inkTools button,.letterNav button{font-size:13px}
+ .correspondence :is(.letterMenu,.sheetActions) button{font-size:13px}
+ .correspondence :is(.letterNav,.sheetActions){flex-wrap:wrap;gap:5px}
+ .correspondence .sheetActions button{padding-inline:8px}
+ .book header,.correspondence header{gap:5px}
+}
+@media(max-width:380px){
+ .correspondence .letterMenu button,.correspondence .sheetActions button,.book header .booktools button{padding-inline:5px}
+ .correspondence header{padding-inline:0;gap:3px}
+ .book header{padding-inline:4px;gap:3px}
+ .letterMenu{gap:3px}
+}
+@media(max-width:345px){
+ .correspondence .letterMenu button,.correspondence .sheetActions button,.book header .booktools button{padding-inline:4px;font-size:12px}
+ .book.album header:has(.back) h1{position:absolute;clip-path:inset(50%)}
+ .book.album .booktools{margin-left:auto}
+}

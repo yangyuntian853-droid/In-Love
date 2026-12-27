@@ -1,0 +1,47 @@
+/* Keep successful saves quiet. A failure always offers a way to keep a copy. */
+#saveState{z-index:6;align-self:center;max-width:min(94vw,570px);background:#fff4df;color:#663425;border-radius:18px;font:14px/1.55 system-ui;padding:9px 15px;box-shadow:0 6px 28px #2b130d38}
+body>#saveState{position:fixed;top:max(15px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content}
+#saveState.saveProblem{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;border:1px solid #b8654666;background:#fff0db}
+#saveState strong,.changeError{color:#993b23}
+#saveState>div:last-child{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:100%}
+#saveState button,.recoveryUndo button{display:flex;align-items:center;justify-content:center;min-height:40px;font:500 14px system-ui;color:#fff7eb;width:auto;height:auto;border-radius:10px;border:0;background:#8c3924;box-shadow:none;padding:7px 13px;backdrop-filter:none}
+#saveState button:disabled{opacity:.58}
+#saveState button:hover,.recoveryUndo button:hover{background:#762f1e}
+#panel>#saveState{flex:none;max-width:100%;border-radius:12px;position:relative}
+#panel>#saveState:not(.saveProblem){position:absolute;bottom:12px;pointer-events:none}
+#panel[aria-busy]{cursor:progress}
+#panel[aria-busy] section{opacity:.68}
+#panel .changeError{background:#f8e5d5;border-radius:10px;padding:9px 12px;margin-bottom:10px;color:#842b1c}
+.recoveryUndo{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 22px;background:#f2e3cb;color:#5b3724;border-bottom:1px solid #9c673d2a}
+#panel>p[role=status]{text-align:center;margin:10px 0 0;color:#7c472c}
+.safeTitle,.recoverRow{display:flex;align-items:center;gap:9px}
+.safeTitle{justify-content:space-between;flex-wrap:wrap}
+.keepSettings>.readingSizes{margin:0 0 17px}
+.safeBlock{padding:16px 0;border-top:1px solid #dfd1bd}
+.safeBlock:last-child{padding-bottom:0}
+.safeBlock strong,.importPreview strong{font:600 18px/1.5 var(--read-song)}
+.safeBlock p{margin:6px 0;font-size:14px}
+.saveLabel{font:13px/1.55 system-ui;color:#49705b}
+.safeBlock .actions{margin:11px 0 0}
+.binLink{gap:7px}
+.binLink svg{width:16px;height:16px}
+.importPreview{padding:18px;background:#f3e7d6;margin-bottom:13px;border-radius:13px}
+.importPreview p{margin:4px 0 0}
+.recently>p{margin-bottom:8px}
+.recoverRow{padding:14px 0;border-top:1px solid #dfd1bd}
+.recoverRow>div{min-width:0;flex:1;overflow-wrap:anywhere}
+.recoverRow strong{display:block;font:600 17px/1.5 var(--read-song)}
+.recoverRow small{display:block;color:#80614e;font-size:13px}
+.recoverRow button{flex:none;min-height:42px;padding:7px 11px}
+.recoverRow .danger{background:transparent;border-color:transparent;padding-inline:4px}
+.nothingLost{display:grid;place-items:center;gap:12px;font:17px var(--read-song);padding:38px 0;color:#87563d}
+.nothingLost svg{height:32px;width:32px;stroke-width:1.3}
+@media(max-width:660px){
+ body>#saveState.saveProblem{top:auto;bottom:max(66px,env(safe-area-inset-bottom))}
+ #saveState.saveProblem{padding:9px 13px;flex-wrap:wrap;justify-content:center;gap:6px}
+ #saveState button,.recoveryUndo button,.recoverRow button{min-height:44px}
+ #saveState button{padding-inline:9px}
+ .recoveryUndo{padding:5px 12px}
+ .recoveryUndo button{flex:none}
+ .recoverRow{gap:6px}
+}

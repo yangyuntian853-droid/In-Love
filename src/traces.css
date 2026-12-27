@@ -1,0 +1,102 @@
+/* Keep the view open. Group the tools behind a single control. */
+#brand button,#moreTools,#bar button:last-child{
+ background:#27180dc4;color:#fff8e9;border:1px solid #ffedce50;
+ box-shadow:0 3px 19px #1c0f0821;backdrop-filter:blur(14px)
+}
+#bar{left:auto;right:max(22px,env(safe-area-inset-right));transform:none;background:none;padding:0;box-shadow:none;border:none}
+#bar button:last-child{background:#7d341fef;border-color:#f3d6b780;height:43px;gap:6px}
+#bar button:last-child:hover,#moreTools:hover{background:#502e20}
+#brand button[aria-label="房间导览"]{display:flex;width:auto;gap:10px;padding:0 16px 0 11px;font-size:14px;height:44px;background:#fff8ecf5;color:#482617;border-color:#fff6e2}
+#brand button[aria-label="房间导览"]:hover{background:#fffdf6}
+#brand button[aria-label="房间导览"] span{display:block;padding-left:11px;border-left:1px solid #75452b42;line-height:1.25}
+#brand,#bar,nav{z-index:1}
+#moreTools{position:relative;width:40px;height:40px;}
+#roomTools{position:absolute;top:50px;right:0;display:grid;grid-template-columns:repeat(4,42px);padding:8px;gap:6px;
+ border:1px solid #ffe9ce47;border-radius:23px;background:#28180fe6;box-shadow:0 6px 24px #1808034d;backdrop-filter:blur(13px)}
+#roomTools button{width:42px;height:42px;background:#fbebd907;box-shadow:none;border-color:#f7d19a42;backdrop-filter:none}
+#roomTools button:hover,#roomTools button[aria-pressed="true"]{background:#ffdb9a35}
+#roomTools #identity{grid-column:span 2;width:auto;display:flex;gap:7px;justify-content:center;border-radius:24px;font:13px system-ui}
+#identity span{max-width:4em}
+#post,#identity{position:relative}
+nav:has(.fresh) #moreTools[aria-expanded=false]:after,nav:has(.saveError) #moreTools:after{
+ content:'';position:absolute;width:8px;height:8px;border-radius:50%;background:#ffd282;box-shadow:0 0 7px #ffc87688;border:1px solid #fff8e8;top:0;right:0
+}
+nav:has(.saveError) #moreTools:after{background:#f34}
+#help{z-index:2;top:calc(max(20px,env(safe-area-inset-top)) + 166px);min-width:230px;max-height:calc(100dvh - 200px);overflow:auto}
+#hint{bottom:30px}
+#sit{bottom:24px}
+#pad{bottom:max(20px,env(safe-area-inset-bottom))}
+:is(nav,#brand,#bar,#traces) button:focus-visible{outline:2px solid #ffd68c;outline-offset:3px}
+.memoryLine svg{color:#984328}
+#panel button svg{flex:none}
+.memoryLine{display:flex;gap:14px;align-items:center;overflow-wrap:anywhere}
+.pastWords{max-height:24dvh;overflow:auto;color:#714d31}
+/* Use screen labels only for the person currently being explored. */
+body[data-trail] :is(nav,#brand,#sit,#desktop,#bar,#hint,#help,#tags,#tip),
+body[data-trail=near] #pad{display:none}
+#traces{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#130b05a8,transparent 21%,transparent 66%,#140904b5);color:#fff7e4}
+body[data-trail=near] #traces{background:linear-gradient(#160b05aa,transparent 20%,transparent 48%,#1a0e08b5 75%,#140904ed)}
+#traces button,.traceCaption p{pointer-events:auto}
+#traces button{display:inline-flex;gap:7px;justify-content:center;width:auto;min-width:42px;height:42px;font:14px system-ui;border-radius:25px;padding:0 17px;background:#25160d94;border-color:#f9e4bd65}
+#traces button:hover{background:#64432a}
+#traces button:not(:has(span)){padding:0}
+#traces button.bright{background:#ffecc9;color:#5f321c;border-color:#fff0d3}
+#traces button.bright:hover{background:#ffdda8}
+#traces svg{width:17px;height:17px}
+.traceHead,.traceDock,.traceStory{position:absolute;left:0;width:100%;text-align:center}
+.traceHead{display:flex;align-items:center;justify-content:space-between;top:max(22px,env(safe-area-inset-top));padding:0 24px;height:60px}
+.traceTitle,.tracePager{position:absolute;left:50%;transform:translateX(-50%);max-width:56vw}
+.traceTitle{display:grid;gap:6px;text-shadow:0 2px 12px #1f1006}
+.traceTitle strong{font:600 28px/1.25 'Songti SC',STSong,serif;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;letter-spacing:.1em}
+#traces small{color:#ffe3b2;font-size:13px;letter-spacing:.14em}
+.tracePager,.traceDock>div,.traceActions{display:flex;justify-content:center;align-items:center;gap:12px}
+.tracePager>.traceTitle{position:static;transform:none;min-width:65px;margin:0 12px;max-width:27vw}
+.tracePager .traceTitle strong{font-size:23px}
+.traceDock,.traceStory{bottom:max(env(safe-area-inset-bottom),30px)}
+.traceDock p,.traceCaption p{font:500 19px/1.75 'Songti SC',STSong,serif;letter-spacing:.04em;margin:0 auto 16px;text-shadow:0 1px 9px #120803,0 1px 4px #1a0903}
+.traceCaption small{display:block;margin:0 auto 6px;max-width:88vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px #25180a}
+.traceCaption p{width:min(92vw,670px);text-wrap:balance;max-height:min(20dvh,112px);overflow:auto;overflow-wrap:anywhere;white-space:pre-line;scrollbar-width:thin}
+#traces button.tracePin{position:absolute;transform:translate(-50%,calc(-100% - var(--drop)));background:#321b0dd9;color:#ffeed1;padding:0 13px;min-width:40px;max-width:124px;height:32px;font-size:13px;box-shadow:0 2px 14px #2b100748;border-color:#f4c783a6}
+#traces button.tracePin span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#traces button.tracePin:is(:hover,:focus-visible){background:#994322}
+.tracePin:before,.tracePin:after{content:'';position:absolute;left:calc(50% + var(--nudge));top:100%;background:#ffde9b;width:1px;height:var(--drop);pointer-events:none}
+.tracePin:after{top:calc(100% + var(--drop));border-radius:50%;margin:-4px 0 0 -4px;width:9px;height:9px;background:#fff9df;box-shadow:0 0 0 4px #fec47352,0 0 16px 8px #ffb84794}
+@media(max-width:780px),(pointer:coarse){
+ #hint{bottom:145px;font-size:12px}
+ #sit{bottom:139px}
+ #bar{right:14px;bottom:max(24px,env(safe-area-inset-bottom))}
+ #brand button[aria-label="房间导览"],#moreTools{height:40px;font-size:13px}
+ #brand button[aria-label="房间导览"] img{width:70px;height:auto}
+ #desktop button{padding:0 clamp(7px,2.5vw,15px);font-size:13px}
+ .traceDock{bottom:max(24px,env(safe-area-inset-bottom));padding-left:110px}
+ .traceDock p{font-size:14px;margin-bottom:12px}
+}
+@media(max-width:560px){
+ .traceHead{padding:0 12px;top:max(12px,env(safe-area-inset-top))}
+ .traceTitle strong{font-size:23px}
+ .tracePager,.traceDock>div,.traceActions{gap:6px}
+ .tracePager>.traceTitle{margin:0 2px}
+ .tracePager .traceTitle strong{font-size:19px}
+ #traces button{font-size:13px;gap:4px;min-width:39px;padding:0 11px}
+ .traceCaption p{font-size:17px}
+ #traces .traceHead>button:first-child span,.traceActions button:not(.bright) svg{display:none}
+ .traceHead>button:first-child{padding:0!important}
+ .traceDock{padding-left:102px}
+ #traces .traceDock button{padding:0 10px}
+ .traceStory{bottom:max(env(safe-area-inset-bottom),18px)}
+}
+@media(max-width:370px){
+ #traces .traceTitle small{letter-spacing:.05em}
+ .traceDock svg{display:none}
+ #traces .traceActions button{padding:0 9px}
+ .traceActions .bright svg{display:none}
+}
+@media(max-height:500px){
+ .traceHead{top:5px;height:44px}
+ .traceStory,.traceDock{bottom:12px}
+ .traceTitle strong,.tracePager .traceTitle strong{font-size:17px}
+ .traceTitle{gap:0}
+ .traceCaption p{font-size:15px;line-height:1.5;max-height:47px;margin:0 auto 8px}
+ #traces button{height:36px;font-size:13px}
+ #hint{bottom:65px}
+}

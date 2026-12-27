@@ -1,0 +1,98 @@
+#brand{gap:8px}
+#identity span{max-width:8em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#identity svg{fill:#e79176;stroke:#ffd6ad;width:17px}
+#brand #post{width:40px;padding:0;justify-content:center;background:#852d1edb;position:relative}
+#post.fresh:after,#identity.saveError:after{content:"";position:absolute;right:1px;top:1px;width:8px;height:8px;border-radius:50%;background:#ffce6e;border:1px solid #fff8e9;box-shadow:0 0 9px #ffbb38}
+#identity.saveError:after{background:#f34}
+.postHero{background-size:cover;background-position:center 59%;padding:34px 22px 30px;border-radius:14px;color:#ffefd8}
+.postHero h2,.stationery h2,.sealLetter{font:600 24px/1.5 'Songti SC','STSong',serif;overflow-wrap:anywhere}
+.postHero h2{font-size:clamp(19px,6vw,24px);text-wrap:balance}
+.postHero p{color:#ffe8cb;margin-top:8px;font-size:14px;letter-spacing:.1em}
+.profileLine,.postNote{font-size:13px;margin:11px 0}
+.postList{margin:16px 0}
+.postRow{display:flex;justify-content:start;text-align:left;gap:15px;width:100%;border:none;border-bottom:1px solid #e5d4bd;border-radius:0;background:none;padding:15px 8px}
+.postRow span{flex:1;min-width:0}
+.postRow strong{font:600 17px 'Songti SC',serif}
+.postRow small{margin-top:5px}
+.postRow svg,.appendLove{color:#98391f}
+.postRow svg:last-child{color:#8c6f51;width:15px}
+.appendLove{background:transparent;border:none;font-size:13px;padding:2px 0}
+.postForm .check{display:flex;align-items:center;gap:8px;font-size:13px;margin:10px 0}
+.postForm .check input{width:17px;height:17px;margin:0;accent-color:#98391f}
+.postForm [role=alert]{color:#993114;font-size:13px}
+.postForm small,.delivery small,.actions+small,.fine{margin-top:10px;line-height:1.7}
+.mailTabs{display:flex;gap:5px}
+.mailTabs button{flex:1;padding:8px 4px;font-size:13px}
+.stationery{padding:24px;background:#fffaf0;border:1px solid #eedbc2;box-shadow:0 4px 9px #7032040c;color:#442c1b;border-radius:5px;overflow-wrap:anywhere}
+.stationery article{white-space:pre-wrap;font:17px/2 'Songti SC','STSong',serif;user-select:text;-webkit-user-select:text;margin-top:16px;background:repeating-linear-gradient(transparent 0 33px,#d4ba9844 33px 34px)}
+.stationery figure{float:right;margin:0 0 4px 10px;transform:rotate(6deg);border:1px dashed #cdad86;background:#fff5e5}
+.stationery figure img{width:72px;height:72px;object-fit:contain}
+.stationery .signed{text-align:right;font:18px/1.6 'Songti SC',serif;margin:25px 0 16px;clear:both}
+.stationery small{border-top:1px solid #e9d9c5;padding-top:14px;letter-spacing:.16em;color:#984d31}
+.delivery{border-top:1px solid #decbb3;padding-top:13px;margin-top:18px}
+.delivery summary{color:#8e351f;cursor:pointer;font-weight:550;padding:9px 0}
+.delivery[open] summary{margin-bottom:6px}
+.delivery p{font-size:13px}
+.personList,.personActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+.personList .postRow{gap:9px;min-height:78px;padding:12px 4px}
+.personList :is(strong,small),.draftList small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.personList svg,.personActions svg,.memoryChoice svg,.appendLove svg,.letterSource svg{width:16px;height:16px;flex:none}
+.personList .postRow svg:first-child{fill:#f7d9c4}
+.personActions{column-gap:10px}
+.personActions button{gap:8px;padding:12px 5px}
+.personActions+.postNote{font:16px/1.55 'Songti SC',serif;margin:24px 0 6px}
+.memoryChoice,.draftStatus,.loveTools{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.memoryChoice{border-bottom:1px solid #e4d9c9}
+.memoryChoice .card{flex:1;min-width:0;gap:10px;border:0}
+.memoryChoice .card i{display:none}
+.memoryChoice button+button{color:#924329;gap:5px;padding:8px 10px;font-size:13px;flex:none;background:transparent}
+.memoryChoice button+button:hover{background:#f7e8d6}
+.draftStatus{border-top:1px solid #e7d9c7;margin:9px 0 12px;min-height:40px}
+.draftStatus button{border:0;background:none;padding:5px;font-size:12px;white-space:nowrap}
+.draftStatus small{margin:0}
+.writeLetter .letterSource{display:flex;gap:8px;align-items:center;margin:0 0 9px;color:#934626;overflow-wrap:anywhere}
+.writeLetter textarea{font:17px/32px 'Songti SC','STSong',serif;padding:10px 14px;background:repeating-linear-gradient(transparent 0 31px,#d4ba984c 31px 32px) content-box,#fffaf0;background-attachment:local}
+.loveTools{flex-wrap:wrap;row-gap:0}
+.loveTools .appendLove{gap:5px;padding:4px}
+@media(max-width:430px){
+ .personList{column-gap:12px}
+ .personList .postRow{gap:5px}
+ .personList svg:last-child,.memoryChoice button+button svg{display:none}
+ .memoryChoice .pic{width:42px;height:42px}
+ .memoryChoice img{max-width:42px;max-height:42px}
+ .memoryChoice{gap:4px}
+ .memoryChoice button+button{padding:8px}
+}
+body.recipient{overflow:auto;background:radial-gradient(ellipse at top,#985839,#341e15);min-height:100dvh;padding:12dvh 16px}
+.recipient main{max-width:510px;margin:auto;text-align:center}
+.recipient .stationery{text-align:left;animation:openLetter .55s ease-out}
+.recipient a{display:inline-block;color:#ffedd3;margin:24px auto}
+.sealLetter{background:#ffeed4;color:#4b2718;padding:52px 20px;border-radius:8px;box-shadow:0 14px 45px #1c0e0844}
+.sealLetter img{display:block;width:60%;margin:24px auto}
+.sealLetter p{font-size:17px}
+.sealLetter button{margin:28px auto 0;width:auto;background:#97351f;padding:0 24px;border-radius:26px;color:white;font:15px system-ui}
+@keyframes openLetter{from{transform:translateY(18px);opacity:.3}}
+@media(max-width:780px){
+ #brand{gap:4px;left:10px}
+ #brand button,#brand #post{width:34px;height:34px;padding:0;justify-content:center}
+ #brand span{display:none}
+ nav{gap:4px;right:10px}
+ nav button{width:34px;height:34px}
+ #cinema.writing #cue button{padding:0 9px;font-size:12px}
+ #cinema.writing #cue{gap:4px}
+ #cinema.writing #cue svg{display:none}
+}
+@media(max-width:325px){nav button,#brand button,#brand #post{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){.recipient .stationery{animation:none}}
+.recipient summary{cursor:pointer;list-style:none}
+.recipient summary::-webkit-details-marker{display:none}
+.recipient details[open] summary{display:none}
+.recipient .sealLetter span{display:inline-block;background:#97351f;color:#fffbf2;padding:11px 25px;border-radius:25px;font:15px system-ui;margin-top:25px}
+.recipient small{display:block;font:13px/1.7 system-ui}
+.recipient .stationery{max-width:100%;box-shadow:0 9px 36px #2710054a}
+.recipient .sealLetter small{color:#7e533a}
+@media(min-width:540px) and (max-width:780px){
+ #brand button:not(#post){width:auto;padding:0 11px;font-size:12px;gap:6px}
+ #brand span{display:block}
+ #brand #identity span{max-width:5em}
+}

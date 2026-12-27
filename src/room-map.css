@@ -1,0 +1,36 @@
+/* All labels share the same positioning plane as the furnished room. */
+dialog.roomPlan>section{padding-block:14px 16px}
+.roomChart{
+ position:relative;container-type:inline-size;
+ width:min(100%,max(390px,calc(86dvh - 142px)),548px);
+ aspect-ratio:560/580;margin:auto;isolation:isolate
+}
+.roomChart .roomDrawing{
+ display:block;width:100%;height:100%;fill:none;stroke:none;stroke-width:1;
+ pointer-events:none;filter:drop-shadow(0 4px 4px #63311624)
+}
+.roomDrawing .mapShadow{filter:drop-shadow(3px 5px 3px #49200d5e)}
+.mapStop{position:absolute;transform:translate(-50%,-50%);z-index:1}
+.roomChart .walkHere{
+ position:relative;display:flex;white-space:nowrap;gap:6px;
+ min-width:52px;min-height:34px;border-radius:18px;padding:6px 12px;
+ font:600 14px/1.2 system-ui;color:#4a291c;background:#fff9ed;
+ border:1px solid #a15c32a8;box-shadow:0 2px 1px #79321d29,0 3px 9px #652e1733
+}
+.roomChart .walkHere::before{
+ content:"";width:6px;height:6px;border-radius:50%;background:#ae3824;box-shadow:0 0 0 2px #b2482017
+}
+.roomChart .walkHere::after{content:"";position:absolute;inset:-5px 0}
+.roomChart .walkHere:is(:hover,:focus-visible,:active){color:#fff8df;background:#972f21;border-color:#ffedd1}
+.roomChart .walkHere:is(:hover,:focus-visible,:active)::before{background:#ffe495}
+.roomChart .walkHere:focus-visible{outline:2px solid #753220;outline-offset:2px}
+.roomPlan .mapHint{text-align:center;font:14px/1.6 var(--read-song);letter-spacing:.04em;margin-top:4px;color:#76523d}
+@container (max-width:380px){
+ .roomChart .walkHere{min-height:29px;padding:5px 8px;font-size:12px;gap:4px;min-width:45px}
+ .roomChart .walkHere::before{width:5px;height:5px}
+ .roomChart .walkHere::after{inset:-7px 0}
+}
+@container (max-width:297px){
+ .roomChart .walkHere{padding-inline:6px}
+ .roomChart .walkHere::before{display:none}
+}
