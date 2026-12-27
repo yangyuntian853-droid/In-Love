@@ -1,0 +1,129 @@
+.studio .dresser .dreamEntry{width:100%;padding:9px 14px;min-height:44px;gap:9px;border:1px solid #b8784145;color:#853924;font:600 16px var(--read-song);background:#fff9eaa8;border-radius:12px}
+.dresser .dreamEntry svg{width:18px;height:18px}
+.dresser .dreamEntry small{margin-left:auto;font:13px system-ui;color:#845f49}
+.dresser .dreamEntry:hover{background:#fffcf4}
+.fitting .fitBar span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:48vw}
+@media(max-width:720px){
+ .studio .dresser .dreamEntry{padding:7px 11px;gap:5px;font-size:15px}
+ .dreamEntry small{font-size:12px}
+ .dresser .ledge img{height:clamp(40px,10dvh,100px)}
+}
+@media(max-width:355px){.dreamEntry small{display:none}}
+dialog.studio.dreaming{width:min(906px,95vw);background:#fff7e9}
+.dreaming header>*:not(.dreamBack,.dreamHeading,.close){display:none}
+.dreaming header .dreamHeading{justify-content:center;font-family:var(--read-song)}
+.dreaming header .dreamBack{border:0;width:auto;min-height:44px;padding:5px 6px;font:15px system-ui;color:#833821;border-radius:12px}
+.dreaming .dreamBack svg{display:block;width:16px}
+.dreaming header .close{width:44px;height:44px}
+.dreaming header{padding-block:9px}
+.dreaming button:disabled{cursor:default;opacity:.5}
+.dreamDesk{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);background:radial-gradient(ellipse at 20% 30%,#fffcf5 8%,#fbeace 70%);--edge:#a678452f}
+.dreamDisplay,.dreamTalk{display:flex;flex-direction:column;min-width:0;justify-content:center}
+.dreamDisplay{min-height:392px;align-items:center;padding:24px 15px;text-align:center}
+.dreamModel{width:100%}
+.dreamModel .turntable{display:grid;place-items:center;height:clamp(176px,31dvh,252px);color:var(--faint)}
+.dreamModel .turntable canvas{min-width:0;min-height:0}
+.dreamDesk :is(.dreamSpin,.dreamNew){background:none;border:0;font-size:14px;color:#813b24;padding:7px;min-height:38px}
+.dreamDesk :is(.dreamSpin,.dreamNew):hover{background:#ba743012}
+.dreamDesk .dreamSpin{color:#725642;font-size:13px}
+.dreamDesk svg{width:16px;height:16px}
+.dreamTalk{padding:26px 31px 22px;background:#fffaf0bd;border-left:1px solid var(--edge)}
+.dreamLink{display:inline-block;color:#933c27;font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:10px 2px}
+.dreamTalk label{display:block;margin:20px 0 11px;font:600 24px/1.45 var(--read-song);letter-spacing:.02em}
+.dreamPaper{background:#fffef9;border-radius:16px;border:1px solid #b9845959;box-shadow:0 4px 11px #68290408;padding:12px}
+.dreamPaper:focus-within{border-color:#99552f;box-shadow:0 0 0 2px #98471724}
+.dreaming .dreamPaper textarea{font:17px/1.6 var(--read-song);margin:0;border:0;border-radius:0;resize:none;padding:0;background:transparent;outline:none}
+.dreamPaper textarea::placeholder{color:#836d5e}
+.dreamSend{display:flex;align-items:center;gap:8px;margin-top:8px}
+.dreamSend small{margin-left:auto;color:#816854}
+.dreamSend .primary,.dreamFinish button{min-height:44px;font-size:15px;padding:8px 17px}
+.dreamDesk .primary{background:#9a3926;color:#fffefa}
+.dreamDesk .primary:hover:not(:disabled){background:#84311c}
+.dreamTalk [role=status]{font:14px/1.55 system-ui;color:#795029;margin-top:8px}
+.dreamTalk [role=status]:empty{display:none}
+.dreamTalk [role=status].warn{color:#983624}
+.dreamFinish{grid-column:1/-1;display:flex;align-items:center;gap:9px;border-top:1px solid var(--edge);padding:14px 23px;background:#fff8ec}
+.dreamFinish .dreamNew{margin-right:auto}
+.dreamFinish .dreamBox{background:#fffdf7}
+.dreamFinish .dreamBox:hover{background:#f7e8ce}
+@media(max-width:720px){
+ .dreaming header{padding-block:5px}
+ .dreaming .dreamBack svg{display:none}
+ .dreaming header .dreamBack{padding:0;font-size:14px}
+ .dreaming header .dreamBack:before{content:"‹";font:22px Georgia}
+ .dreamDesk{display:block}
+ .dreamDisplay{display:block;min-height:0;padding:5px 12px}
+ .dreamModel .turntable{height:clamp(105px,22dvh,185px)}
+ .dreamDesk .dreamSpin{min-height:38px}
+ .dreamTalk{padding:12px 15px;border-left:0;border-top:1px solid var(--edge)}
+ .dreamTalk label{font-size:19px;margin:9px 0 6px}
+ .dreamPaper{padding:9px 11px}
+ .dreaming .dreamPaper textarea{font-size:16px;line-height:1.55;height:3.1em}
+ .dreamSend{margin-top:5px;gap:5px}
+ .dreamSend .primary,.dreamFinish button{padding:7px 13px;font-size:14px}
+ .dreamTalk [role=status]{margin-top:5px;font-size:13px}
+ .dreamFinish{gap:7px;padding:10px 12px}
+ .dreamDesk .dreamNew{min-height:44px;padding:4px}
+}
+@media(max-width:400px){
+ .dreamFinish button{padding-inline:10px}
+}
+@media(max-width:350px){
+ .dreaming .dreamFinish button{font-size:13px;padding-inline:6px}
+ .dreamFinish svg{display:none}
+}
+
+.tripoCover{width:100%;padding-bottom:14px}
+.dreamDesk .tripoCover svg{width:min(100%,226px);height:auto;stroke:#a45d35;stroke-width:1.25;filter:drop-shadow(0 8px 13px #a1551915)}
+.tripoCover h2{font:600 29px/1.45 var(--read-song)}
+.tripoCover p{font:17px/1.6 var(--read-kai);color:#714d37}
+.tripoArea{min-width:0}
+.tripoArea h2{font:600 24px/1.45 var(--read-song);margin:0 0 11px}
+.tripoArea>p{font:15px/1.7 system-ui;color:#6e4b36}
+.tripoArea .tripoNote{font:13px/1.65 system-ui;color:#70513d;margin-top:10px}
+.tripoArea>button{margin:14px 9px 0 0;min-height:42px;background:#fffdf7;color:#833821}
+.tripoArea>button:hover,.tripoTitle button:hover{background:#ffe9c7}
+.tripoArea .tripoPrevious,.tripoArea .tripoNew{background:none;border:0}
+.tripoChoice{display:flex;gap:19px;border-bottom:1px solid var(--edge)}
+.tripoChoice button{min-height:39px;border:0;border-bottom:2px solid transparent;border-radius:0;padding:4px 0 8px;color:#795941;background:none}
+.tripoChoice button:hover,.tripoChoice button[aria-pressed=true]{background:none;color:var(--carmine);border-bottom-color:currentColor}
+.tripoChoice button[aria-pressed=true]{font-weight:650}
+.tripoArea .dreamPaper input{margin:0;padding:8px 0 15px;background:none;border:0;font-size:16px;outline:none}
+.tripoArea .tripoQuote{padding:12px 15px;background:#fffdf8;border:1px solid var(--edge);border-radius:12px;margin-top:10px;max-height:7em;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;user-select:text;-webkit-user-select:text;color:var(--ink)}
+.tripoActions,.tripoTitle{display:flex;align-items:center;gap:10px;margin-top:16px}
+.tripoActions button{min-height:44px;font-size:15px;white-space:nowrap}
+.tripoActions button:last-child,.tripoTitle button{background:#fffdf7}
+.tripoActions button:last-child:hover{background:#f7e8ce}
+.tripoTitle{margin-top:0;justify-content:space-between;margin-bottom:10px}
+.tripoTitle h2{margin:0}
+.tripoTitle button{padding-inline:11px;font-size:14px;white-space:nowrap;color:#833821}
+.tripoDetails{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tripoDetails :is(input,textarea){font-size:16px;background:#fffef9;margin:0}
+.tripoDetails textarea{grid-column:1/-1}
+.tripoWaiting:before{content:"";display:inline-block;vertical-align:middle;width:16px;height:16px;margin-right:9px;border:2px solid #b574493d;border-top-color:var(--carmine);border-radius:50%}
+@media(prefers-reduced-motion:no-preference){
+ .tripoWaiting:before{animation:tripoWait 1.2s linear infinite}
+ @keyframes tripoWait{to{transform:rotate(360deg)}}
+}
+@media(max-width:820px){
+ .tripoArea .dreamSend .primary,.tripoTitle button{padding-inline:10px}
+}
+@media(max-width:720px){
+ .tripoCover{display:grid;grid-template-columns:38% 62%;align-items:center;padding:0}
+ .dreamDesk .tripoCover svg{justify-self:center;max-height:110px}
+ .tripoCover h2{font-size:22px}
+ .tripoCover p{font-size:15px}
+ .tripoChoice button{padding:3px 1px 5px}
+ .tripoArea h2{font-size:20px;margin:0 0 6px}
+ .tripoArea .tripoTitle h2{margin:0;font-size:19px}
+ .tripoArea .tripoNote{margin-top:7px;line-height:1.5}
+ .tripoActions button{font-size:14px;padding-inline:11px}
+ .tripoDetails{gap:7px}
+ .tripoDetails textarea{height:4.4em}
+}
+@media(max-width:395px){
+ .tripoCover p{font-size:14px}
+ .tripoTitle button{font-size:13px;padding-inline:8px}
+ .tripoDetails input{padding-inline:7px}
+ .tripoActions{flex-wrap:wrap;gap:6px}
+}

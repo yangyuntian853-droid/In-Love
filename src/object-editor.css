@@ -1,0 +1,24 @@
+.objectEditor .objectStory{margin-bottom:4px}
+.objectEditor .objectStory span{margin-left:10px;color:#805333;font:600 16px/1.5 var(--read-song);overflow-wrap:anywhere}
+.objectEditor textarea{font:var(--read-size,17px)/1.7 var(--read-song);min-height:80px}
+.objectEditor .talk{margin:4px 0 16px}
+.objectEditor details{border-top:1px solid #e4d9c9}
+.objectEditor summary{padding:12px 0;color:#62412c;cursor:pointer}
+.objectEditor summary::marker{color:#975033;font-size:12px}
+.objectEditor summary:hover{color:#963b21}
+.objectEditor details textarea{margin:0 0 12px}
+.objectEditor details small{margin:-6px 0 12px}
+.objectEditor .objectWhen{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px}
+.objectEditor .objectWhen label{min-width:0}
+.objectEditor .objectActions{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px;border-top:1px solid #e4d9c9}
+.objectEditor .danger{padding-inline:2px;margin-right:auto;background:transparent;border:0;font-size:13px}
+.objectEditor .danger:hover{text-decoration:underline}
+.objectEditor button:disabled{opacity:.56;cursor:default}
+@media(max-width:420px){
+ .objectEditor .objectWhen{grid-template-columns:1fr;gap:0}
+ .objectEditor .objectActions button{padding-inline:12px}
+ .objectEditor .objectActions .danger{padding-inline:0}
+}
+@media(pointer:coarse),(max-width:780px){
+ .objectEditor .objectActions button,.objectEditor .talk .voiceTools button{min-height:44px}
+}

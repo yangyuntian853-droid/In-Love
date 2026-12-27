@@ -1,0 +1,125 @@
+/* A folded pocket with a hinged flap. The same linen grain is used by the desk bindings. */
+body:has(.correspondence[open]) :is(#desktop,#brand,#bar,#pad,#sit,nav,#tags,#hint){visibility:hidden}
+dialog.correspondence{
+ width:min(640px,94vw);height:min(840px,94dvh);max-height:96dvh;
+ color:#fff4de;background:none;border:0;border-radius:0;box-shadow:none;
+ overflow:visible;--paperFont:'Kaiti SC','STKaiti',KaiTi,'Songti SC',serif
+}
+.correspondence::backdrop{background:radial-gradient(ellipse,#31170848,#1e1009bf);backdrop-filter:blur(3px)}
+.correspondence header{border:none;padding:6px 3px 12px;gap:10px;text-shadow:0 1px 6px #1c0a04}
+.correspondence h1{font-size:21px}
+.correspondence button{font-size:14px;background:#251607ce;border:1px solid #fce0bb75;color:inherit;gap:6px;padding:7px 15px;border-radius:32px;white-space:nowrap}
+.correspondence button:hover{background:#68402ad9}
+.correspondence button:disabled{opacity:.43;cursor:default}
+.correspondence button:focus-visible{outline:2px solid #ffe1a2;outline-offset:4px}
+.correspondence button svg{width:16px;height:16px}
+.correspondence header :is(.back,.close){width:37px;height:37px;padding:0;min-height:0;font:24px Georgia}
+.letterMenu,.sheetActions,.letterNav{display:flex;align-items:center;justify-content:center;gap:8px}
+.letterMenu button{width:auto}
+.letterMenu button:first-child,.sheetActions .sendLetter{background:#fff0d7;color:#65321b}
+.correspondence section{display:flex;min-height:0;flex:1;flex-direction:column;overflow:visible;padding:0 6px 8px;gap:12px}
+.mailStage{position:relative;flex:1;min-height:0;perspective:1600px;display:grid;place-items:center;isolation:isolate}
+.correspondence .packet,.correspondence .packet:hover{
+ display:block;position:absolute;width:min(94%,54dvh,489px);height:auto;aspect-ratio:1.64;
+ min-height:0;min-width:0;border:0;border-radius:4px;padding:0;overflow:visible;
+ background:#c49867;color:#663923;transform:rotate(-2deg);perspective:1100px;
+ box-shadow:0 2px 1px #93673c,0 5px 3px #2f160862,1px 21px 37px #220e0a80;
+ font-family:var(--paperFont);container-type:inline-size
+}
+.packet>span,.packet>time,.lid span{position:absolute;display:block;pointer-events:none}
+.packet :is(.lining,.sideFold,.bottomFold,.lid),.lid span{inset:0}
+.packet .lining{background:linear-gradient(130deg,#bf824e,#724025 50%,#b58458);border-radius:4px}
+.packet .insert{z-index:1}
+.packet :is(.sideFold,.bottomFold){z-index:2}
+.packet .lid{z-index:3}
+.packet :is(.wax,.address,time){z-index:4}
+.packet .insert{background:linear-gradient(#fdf5de,#ead9b4);width:92%;height:78%;top:5%;left:4%;box-shadow:0 0 6px #391b0b73}
+.packet .sideFold{background:linear-gradient(104deg,#f7e6bd,#deba82 52%,#f7e4bb);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.packet .bottomFold{filter:drop-shadow(0 -1px 1px #592f1745)}
+.bottomFold:before{content:"";position:absolute;inset:0;background:linear-gradient(170deg,#d5aa73,#fff2d5 84%,#f1deb6);clip-path:polygon(0 100%,46% 42%,50% 41%,54% 42%,100% 100%)}
+.packet .lid{transform-origin:50% 0;filter:drop-shadow(0 4px 3px #6130035c)}
+.lid span{background:linear-gradient(173deg,#fff3d6,#f7deb6 52%,#e4b784);clip-path:polygon(0 0,100% 0,52% 62%,50% 63%,48% 62%)}
+.packet .lining:after,.packet .sideFold:after,.packet .bottomFold:after,.lid span:after,.letterSheet:before{
+ content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--fiber);
+ background-size:340px;opacity:.24;mix-blend-mode:multiply
+}
+.packet .bottomFold:after{clip-path:polygon(0 100%,46% 42%,50% 41%,54% 42%,100% 100%)}
+.packet .wax{
+ display:grid;place-items:center;width:14%;aspect-ratio:1;top:57%;left:50%;border-radius:54% 48% 50% 47%;
+ transform:translate(-50%,-50%) rotate(-10deg);background:radial-gradient(ellipse at 58% 72%,#b12a18,#81170d 57%,#d85535 61%,#9e2613 72%);
+ box-shadow:inset 2px 3px 3px #ff97756e,inset -3px -3px 5px #590a05a1,0 3px 0 #671100,1px 6px 8px #3b1d1477;
+ transition:scale .25s;transform-origin:0 0
+}
+.packet .wax:before{content:"";position:absolute;inset:12%;border-radius:50%;box-shadow:inset 1px 2px 3px #540a07b0,0 1px 1px #f65d3766}
+.packet .wax svg{height:43%;width:43%;fill:#b6371e;stroke:#f59760;stroke-width:1;filter:drop-shadow(0 2px 1px #610d07)}
+.packet:hover .wax{scale:1.07}
+.packet .address{font-size:clamp(17px,5.2cqw,26px);left:10%;width:80%;top:75%;line-height:1.45;overflow:hidden;text-overflow:ellipsis;text-align:center;letter-spacing:.1em}
+.packet time{font:13px Georgia,'Songti SC',serif;top:10%;left:0;width:100%;letter-spacing:.12em;color:#8c6840}
+.sealHint{position:absolute;width:100%;bottom:2%;text-align:center;pointer-events:none;text-shadow:0 2px 6px #251304}
+.sealHint strong{font:600 22px/1.6 var(--paperFont);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sealHint small{font-size:14px;color:#ffedd3;letter-spacing:.05em}
+.foldingPaper,.letterSheet{position:absolute;inset:2% 3% 1%;pointer-events:none;opacity:0}
+.foldingPaper{perspective:1400px}
+.foldingPaper div{height:33.34%;background:linear-gradient(#f7e6c0,#fff6dd 5%,#fffaeb 93%,#f6e6c5);box-shadow:0 2px 7px #28160d38}
+.foldingPaper div:first-child{transform-origin:center bottom}
+.foldingPaper div:last-child{transform-origin:center top}
+.letterSheet{
+ background:linear-gradient(98deg,#f6e5bf,#fff6df 6%,#fffaeb 59%,#f8ecd0);
+ box-shadow:0 1px #cfb481,0 4px 9px #210d0460,0 17px 37px #23130270;
+ border-radius:3px;padding:clamp(24px,5dvh,54px) clamp(25px,4.6vw,63px);color:#422917;
+ overflow:auto;scrollbar-width:thin;scrollbar-color:#c79e65 transparent;touch-action:pan-y;overscroll-behavior:contain;outline:none
+}
+.letterSheet:before{opacity:.11}
+.letterSheet:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 31%,#855b2810 33.2%,#fff8 33.35%,transparent 35%,transparent 65%,#9d6c3610 66.55%,#fff9 66.7%,transparent 68%)}
+.letterDate{display:flex;align-items:baseline;justify-content:space-between;gap:14px;color:#913c25;border-bottom:3px double #b7815694;padding-bottom:15px}
+.letterDate span{font:600 22px/1.5 var(--paperFont);overflow-wrap:anywhere}
+.letterDate time{white-space:nowrap;font:14px Georgia,'Songti SC',serif;color:#835638}
+.letterSheet h2{font:600 25px/1.5 var(--paperFont);margin:23px 0 5px;overflow-wrap:anywhere}
+.letterSheet article{font:19px/36px var(--paperFont);color:#3b2618;background:repeating-linear-gradient(transparent 0 35px,#a3734140 35px 36px);margin:14px 0}
+.letterEnd{display:flex;gap:8px;align-items:center;justify-content:end;margin-top:33px;color:#935137;font:14px/1.6 var(--paperFont);letter-spacing:.08em}
+.letterEnd svg{width:15px;height:15px;fill:#ae4127;stroke:none}
+.inkLove{display:block;width:min(184px,53%);margin:17px 0 0 auto}
+.sheetActions{opacity:0;pointer-events:none}
+.unsealed :is(.packet,.sealHint){opacity:0;pointer-events:none}
+.unsealed :is(.sheetActions,.letterSheet){opacity:1;pointer-events:auto}
+.correspondence:not(.mailBusy) [aria-hidden="true"]:is(.packet,.letterSheet,.sheetActions,.sealHint){visibility:hidden}
+.correspondence.mailBusy :is(.packet,.sheetActions,.letterSheet,.letterNav){pointer-events:none}
+.letterNav{gap:20px;font:14px Georgia;letter-spacing:.06em}
+.letterNav button{font-size:13px;min-height:33px;padding:5px 13px}
+@media(max-width:550px){
+ .correspondence header,.letterMenu,.sheetActions{gap:5px}
+ .correspondence h1{font-size:17px;letter-spacing:0}
+ .correspondence button{padding:6px 10px;font-size:12px}
+ .correspondence header :is(.back,.close){width:31px;height:31px}
+ .letterMenu button svg,.sheetActions button svg{display:none}
+ .letterSheet,.foldingPaper{inset:1% 0}
+ .letterSheet article{font-size:17px;line-height:32px;background-size:100% 32px;background-image:linear-gradient(transparent 31px,#a3734140 31px)}
+ .letterSheet h2{font-size:22px}
+ .correspondence .packet,.correspondence .packet:hover{width:min(97%,53dvh)}
+ .sealHint{bottom:clamp(0px,calc(25dvh - 145px),10%)}
+ .correspondence section{padding:0 3px 8px}
+ .letterDate span{font-size:19px}
+ .letterDate time{font-size:12px}
+}
+@media(max-width:390px){.correspondence h1{font-size:15px}.correspondence button{padding:5px 8px}}
+@media(max-width:370px){
+ .correspondence h1{position:absolute;clip-path:inset(50%)}
+ .letterMenu{margin-left:auto}
+ .sheetActions button{padding-inline:6px}
+}
+@media(max-height:660px){
+ .correspondence header{padding:0 0 3px}
+ .correspondence section{gap:4px}
+ .sealHint{bottom:0}.sealHint strong{font-size:16px}
+ .sealHint small{font-size:12px}
+ .correspondence .packet,.correspondence .packet:hover{width:min(88%,44dvh)}
+ .letterSheet{padding-block:16px}
+}
+@media(max-height:480px){
+ .sealHint strong,.packet time{display:none}
+ .correspondence button{min-height:30px;padding-block:4px}
+ .correspondence section{padding:0;gap:2px}
+ .correspondence .packet,.correspondence .packet:hover{width:min(84%,48dvh)}
+ .letterDate{padding-bottom:6px}.letterSheet h2{margin:10px 0}
+}
+@media(prefers-reduced-motion:reduce){.packet .wax{transition:none}}

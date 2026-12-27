@@ -1,0 +1,47 @@
+#brand #echoLamp{background:#59341ef0;color:#ffe3a4;border-color:#ffc65d8a;box-shadow:0 0 21px #ffc15165;gap:7px}
+#echoLamp svg,.litNote svg{fill:#ffc86752}
+.echoLink,.mailEcho button,.litNote,.echoForm .actions button,.echoPair button,.echoPair+.actions button{gap:7px}
+.echoLink{display:flex;width:100%;margin:10px 0;padding:11px 13px;background:#fbecd9;border-color:#e9c9a3;justify-content:start;color:#87371d;text-align:left}
+.echoLink svg{flex:none;width:17px}
+.echoLink svg:last-child{margin-left:auto}
+.mailEcho{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 4px}
+.mailEcho button,.litNote{font-size:14px;color:#89361e;border-color:#e6c9a7;background:#fff1db;padding:9px 13px}
+.litNote{display:flex;align-items:center;color:#936834;background:transparent}
+.litLink{background:#613f25;color:#ffe3a4}
+.litLink:hover{background:#482a17}
+.echoNote,.lightForm small,.echoForm small{margin:10px 0;line-height:1.7}
+.echoPast{display:flex;align-items:center;gap:13px;background:#fffaf0;padding:15px;border:1px solid #e8d6b9;border-radius:6px}
+.echoPast p{font:16px/1.85 var(--read-kai);white-space:pre-wrap;margin-top:6px;max-height:19dvh;overflow:auto}
+.echoPast div{min-width:0}
+.echoToken{width:min(26%,120px);object-fit:contain}
+.echoForm .actions{justify-content:flex-end}
+.echoPrint,.echoFace{background:#fffdf6;box-shadow:0 1px 2px #8b613855,0 6px 14px #5c431724;border:1px solid #eadccd}
+.echoPrint{margin:2px auto 17px;padding:10px;max-width:360px;transform:rotate(-1deg)}
+.echoPrint img,.echoFace img{width:100%;display:block;object-fit:contain;max-height:26dvh;margin:auto}
+.echoPair{text-align:center;perspective:1300px}
+.echoTurn{position:relative;display:grid;transform-style:preserve-3d;transition:transform .68s cubic-bezier(.25,.72,.27,1);cursor:pointer;margin:4px 4px 17px;transform:rotate(-1deg)}
+.echoTurn.back{transform:rotate(1deg) rotateY(180deg)}
+.echoFace{display:flex;flex-direction:column;grid-area:1/1;min-width:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:left;padding:15px 17px 20px}
+.echoFace.reverse{transform:rotateY(180deg);background:linear-gradient(117deg,#fff6de,#fffdf0 42%,#f9efd9)}
+.echoBy{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid #e0cdb1;padding:13px 0 9px}
+.echoBy small{color:#986646;letter-spacing:.15em}
+.echoBy strong{font:600 20px/1.5 var(--read-kai);color:#923719;overflow-wrap:anywhere}
+.echoFace article{max-height:clamp(120px,21dvh,260px);overflow:auto;overscroll-behavior:contain;cursor:text;font-family:var(--read-kai);margin:12px 0 0;line-height:var(--read-line,34px);background:linear-gradient(transparent calc(100% - 1px),#bd9c764a 0) 0 0/100% var(--read-line,34px);background-attachment:local}
+.echoFace.reverse article{max-height:39dvh}
+.echoFace .echoToken{width:auto;max-width:100%;height:18dvh;max-height:146px}
+.echoSeal{display:flex;justify-content:end;align-items:center;gap:6px;font:14px var(--read-kai);margin-top:auto;padding-top:18px;color:#973f27}
+.echoSeal svg{fill:#ac4832;width:15px}
+.echoPair+.actions,.echoWelcome+.actions{justify-content:center}
+.echoPair+.actions button{flex:1}
+.echoPair .flipEcho{background:none;border-color:transparent;color:#8b3a1c;padding:4px 13px}
+.echoPair .flipEcho:hover{background:#eedec6}
+.echoGlow{text-align:center;display:grid;justify-items:center;gap:14px;padding:32px 16px;color:#ffe6bd;background:radial-gradient(ellipse at 50% 24%,#bc712d,#59361f 52%,#2c1b14);border-radius:11px;box-shadow:inset 0 0 0 1px #c09a66}
+.echoGlow svg{width:50px;height:50px;fill:#ffcd6b9c;stroke:#ffe8aa;stroke-width:1;filter:drop-shadow(0 3px 15px #fffda0)}
+.echoGlow strong{font:600 22px/1.6 var(--read-song);overflow-wrap:anywhere;max-width:100%}
+.echoGlow span{font:15px/1.65 var(--read-kai);color:#ffdfa7}
+.echoWelcome{text-align:center;margin:20px auto;font:18px/1.8 var(--read-kai)}
+.lightForm .submit{margin-top:14px}
+@media(prefers-reduced-motion:reduce){.echoTurn{transition:none}}
+@media(max-width:520px){dialog:has(.echoPair) h1,dialog:has(.echoForm) h1{font-size:18px;letter-spacing:0}.echoFace{padding:11px}.mailEcho button{font-size:13px;padding:7px}.echoForm .actions button{padding:9px}.echoTurn{margin-inline:0}}
+.echoFace[aria-hidden="true"]{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){.echoFace{transition:visibility 0s .28s}}
